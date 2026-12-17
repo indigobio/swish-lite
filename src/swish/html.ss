@@ -53,9 +53,9 @@
          (write-patterns patterns op)]
         [(cdata . ,strings)
          (guard (list? strings))
-         (display-string "[!CDATA[" op)
+         (display-string "<![CDATA[" op)
          (write-strings strings op x)
-         (display-string "]]" op)]
+         (display-string "]]>" op)]
         [(raw . ,strings)
          (guard (list? strings))
          (write-strings strings op x)]

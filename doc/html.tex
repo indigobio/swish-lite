@@ -84,7 +84,7 @@ HTML. The transformation, $H$, is described below:
   \code{\var{number}} & \var{number}\\
   \code{(begin \var{pattern} \etc)} & $H(\var{pattern})$\etc\\
   \code{(cdata \var{string} \etc)} &
-  \code{[!CDATA[\var{string}$\etc$]]}\\
+  \code{<![CDATA[\var{string}$\etc$]]>}\\
   \code{(html5 \opt{(@ \var{attr} \etc)} \var{pattern} \etc)} &
   \code{<!DOCTYPE html><html $A(\var{attr})$ $\etc$>$H(\var{pattern})\etc$</html>}\\
   \code{(raw \var{string} \etc)} & \var{string}$\etc$\\
