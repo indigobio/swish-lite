@@ -158,7 +158,7 @@ next state.
 
 The \code{stream-repeat} procedure returns a stream of \var{n} values. The
 \var{i}$^\textrm{th}$ value is \code{(\var{procedure} \var{i})}. \var{procedure} is
-invoked in order with \var{i} starting at 0.
+invoked in order with \var{i} starting at 0. \var{n} must be a fixnum.
 
 \codebegin
 > (stream->list (stream-repeat 5 values))
@@ -292,8 +292,8 @@ list. Return values are compared with \code{equal?}.
 \returns{} a transformer
 
 The \code{s/chunk-every} procedure returns a transformer that groups stream values into
-lists of length $n$. The last list length $L$ is $0 < L \le n$. $n$ must be an exact,
-positive integer.
+lists of length $n$. The last list length $L$ is $0 < L \le n$. $n$ must be a
+positive fixnum.
 
 \codebegin
 > (s/> (iota 5) (s/chunk-every 2))
@@ -348,7 +348,7 @@ value in the stream, in order, and returns an unspecified value if the stream is
 \returns{} a transformer
 
 The \code{s/drop} procedure returns a transformer that returns the $n^\textrm{th}$ tail of
-a stream. $n$ must be an exact integer. If $n$ is negative, it returns the input stream
+a stream. $n$ must be a fixnum. If $n$ is negative, it returns the input stream
 unchanged. If $n$ is greater than or equal to the length of the stream, it returns the
 empty stream.
 
@@ -359,7 +359,7 @@ empty stream.
 \returns{} a transformer
 
 The \code{s/drop-last} procedure returns a transformer that returns a stream containing
-all but the last $n$ values in a finite input stream. $n$ must be an exact integer. If $n$
+all but the last $n$ values in a finite input stream. $n$ must be a fixnum. If $n$
 is negative, it returns the input stream unchanged. If $n$ is greater than or equal to the
 length of the stream, it returns the empty stream.
 
@@ -835,7 +835,7 @@ stream.
 \returns{} a transformer
 
 The \code{s/take} procedure returns a transformer that limits a stream to the first $n$
-values. $n$ must be an exact integer. If $n$ is negative, it returns the empty stream.
+values. $n$ must be a fixnum. If $n$ is negative, it returns the empty stream.
 
 \defineentry{s/take-last}
 \begin{procedure}
@@ -843,10 +843,10 @@ values. $n$ must be an exact integer. If $n$ is negative, it returns the empty s
 \end{procedure}
 \returns{} a transformer
 
-The \code{s/take-last} procedure returns a transformer that returns a stream containing
-the last $n$ values in a finite input stream. $n$ must be an exact integer. If $n$ is
+The \code{s/take-last} procedure returns a transformer that returns a list of the last $n$
+values in a finite input stream, in order. $n$ must be a fixnum. If $n$ is zero or
 negative, it returns the empty stream. If $n$ is greater than or equal to the length of
-the stream, it returns the input stream unchanged.
+the stream, the list contains all the values.
 
 \defineentry{s/take-while}
 \begin{procedure}
@@ -961,6 +961,15 @@ because this library cannot distinguish it from a stream.
 \antipar
 
 The \code{empty-stream} variable is the empty stream.
+
+\defineentry{stream?}
+\begin{procedure}
+  \code{(stream?\ \var{x})}
+\end{procedure}
+\returns{} a boolean
+
+The \code{stream?} procedure returns true if and only if \var{x} is a procedure that
+accepts exactly zero arguments.
 
 \defineentry{stream-cons}
 \begin{procedure}
