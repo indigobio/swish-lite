@@ -5,11 +5,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        os:
+          - macos-26
+          - ubuntu-26.04
+          - ubuntu-26.04-arm
+          - windows-2025-vs2026
+          - windows-11-vs2026-arm
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Build Chez Scheme
         working-directory: ${{ runner.temp }}
         shell: bash
@@ -18,12 +23,17 @@ jobs:
                 https://api.github.com/repos/cisco/ChezScheme/releases/latest | jq -r '.tag_name')
           git clone --filter=blob:none --branch "$TAG" --quiet https://github.com/cisco/ChezScheme.git
           cd ChezScheme
-          ./configure --nothreads --disable-x11
-          make
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            echo "$PWD/a6nt/bin/a6nt" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS-$RUNNER_ARCH" = "Windows-ARM64" ]; then
+            MSYS_NO_PATHCONV=1 cmd.exe /c "build.bat arm64nt"
+            echo "$PWD/arm64nt/bin/arm64nt" >> "$GITHUB_PATH"
           else
-            sudo make install
+            ./configure --nothreads --disable-x11
+            make
+            if [ "$RUNNER_OS" = "Windows" ]; then
+              echo "$PWD/a6nt/bin/a6nt" >> "$GITHUB_PATH"
+            else
+              sudo make install
+            fi
           fi
       - name: Run mats
         working-directory: ${{ github.workspace }}
